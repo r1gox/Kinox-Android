@@ -1,0 +1,19 @@
+CORRECCION KINOX ANDROID
+
+Reemplaza este archivo en tu proyecto:
+android/app/src/main/assets/kinox/app.js
+
+Luego vuelve a compilar la APK.
+
+Corrección:
+- La app ahora llama al endpoint que realmente expone el backend: POST /api/service.
+- Usa las acciones home, search y resolve del módulo Magis que ya está incluido en el backend.
+- Carga varios apartados del catálogo y conserva el catálogo local como primera carga.
+- Maneja errores para que se vea el mensaje si Render/Magis no responde.
+
+En la app, abre el engrane Servidor y coloca:
+URL: https://kinox-backend-d5kd.onrender.com
+API key: el valor de KINOX_API_KEY que aparece en Render > Environment.
+
+Si KINOX_API_KEY no existe en Render, deja el campo API key vacío.
+Este parche corrige el desacuerdo de rutas entre la app y el backend; no garantiza por sí solo que el proveedor acepte la sesión Magis ni que la reproducción esté autorizada/activa.
