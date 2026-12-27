@@ -33,7 +33,7 @@
     }
   } catch (_) { /* storage may be disabled by the host */ }
   document.addEventListener('DOMContentLoaded', function () {
-    document.body.classList.add('desktop');
+    document.body.classList.add('desktop', 'mobile');
     var badge = document.createElement('div');
     badge.id = 'desktop-status';
     badge.textContent = 'Catálogo guardado · conectando con el servicio…';

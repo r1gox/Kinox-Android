@@ -15359,6 +15359,18 @@ function portalServiceCall(method, params, done, customTimeout) {
   function fitDesignViewport() {
     var app = $('app');
     if (!app) { return; }
+    /* Android phones use a fluid viewport; keep the original 1920x1080
+       canvas only for desktop/TV builds. */
+    if (window.KINOX_ANDROID) {
+      app.style.width = '100vw';
+      app.style.height = '100dvh';
+      app.style.left = '0';
+      app.style.top = '0';
+      app.style.webkitTransform = 'none';
+      app.style.transform = 'none';
+      window.__kinoxViewport = { w: window.innerWidth, h: window.innerHeight, scale: 1, panelW: screen.width || 0, panelH: screen.height || 0 };
+      return;
+    }
     var size = viewportSize();
     var vw = size.w;
     var vh = size.h;
