@@ -1,0 +1,13 @@
+KINOX ANDROID 0.4.0
+
+COMPILAR APK CON GITHUB
+1. Descomprime este ZIP conservando la carpeta Kinox-PC-main.
+2. Sube TODO el contenido de Kinox-PC-main a la raíz de un repositorio GitHub.
+3. Abre Actions > Build Kinox Android APK > Run workflow.
+4. Al terminar, abre el artefacto Kinox-Android-APK y descarga app-debug.apk.
+
+IMPORTANTE
+- La app abre con el catálogo guardado dentro del proyecto (snapshot).
+- Para actualizar catálogo, abrir fichas completas y reproducir, hace falta configurar un servidor Kinox compatible en el botón Servidor. Este ZIP NO incluye un servidor público ni credenciales.
+- La interfaz original está diseñada en 16:9; por eso Android se fija en horizontal y escala al tamaño del teléfono.
+- No se ha podido ejecutar una compilación Android real en este entorno. La APK debe generarse con GitHub Actions.
