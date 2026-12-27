@@ -1,0 +1,23 @@
+KINОX / MAGIS - BACKEND ANDROID
+
+Este backend usa el cliente Magis que ya venía dentro de Kinox-PC-main:
+- magis/magis.js
+- magis/dnsx.js
+- magis/ranger-protocol.js
+- magis/ranger-slb.js
+- magis/nf-protocol.js
+- magis/timing.js
+
+No requiere configurar una URL de API genérica ni rutas MAGIS_PATH_*.
+Render:
+- Root Directory: backend
+- Build Command: npm install
+- Start Command: npm start
+- KINOX_API_KEY: opcional; si se configura, debe coincidir con la clave de la app Android.
+
+El endpoint Android POST /api/service despacha las acciones al módulo Magis original.
+La reproducción devuelve el resultado del resolver Magis. Este backend no incluye aún
+el proxy/relay local de webOS/Windows; si el reproductor Android necesita proxy para
+CDN/subtítulos, habrá que adaptar ese transporte para Render/Android por separado.
+
+No publiques credenciales de cuenta ni tokens en repositorios públicos.
