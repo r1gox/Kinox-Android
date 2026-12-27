@@ -38,7 +38,7 @@ window.KINOX_API = {
   serviceId: 'com.webosflux.xuptertv.fidelity.service',
 
   /* Refresh the snapshot from the service on boot (false = snapshot only). */
-  refresh: false,
+  refresh: true,
 
   /* Desktop development: plain HTTP mirror of the service methods, used when
      webOS.service is not available (tools/dev_service.mjs). Leave empty on the
