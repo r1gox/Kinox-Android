@@ -35,7 +35,6 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient());
         web.addJavascriptInterface(new AndroidBridge(), "KinoxAndroid");
         web.loadUrl("file:///android_asset/kinox/index.html");
-        if (prefs.getString(KEY_URL, "").isEmpty()) web.postDelayed(this::askServer, 700);
     }
 
     private void askServer() {
@@ -44,7 +43,7 @@ public class MainActivity extends Activity {
         input.setHint("https://tu-servidor-kinox.com");
         new AlertDialog.Builder(this)
             .setTitle("Conectar Kinox")
-            .setMessage("Para cargar el catálogo y reproducir contenido, introduce la dirección del servidor Kinox. Puedes configurarlo más tarde desde Ajustes del dispositivo.")
+            .setMessage("El catálogo guardado se puede abrir sin servidor. Para actualizar el catálogo y usar fichas y reproducción, introduce la dirección de tu servidor Kinox. Puedes hacerlo más tarde.")
             .setView(input)
             .setCancelable(false)
             .setPositiveButton("Guardar", (d, w) -> {
@@ -70,6 +69,8 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
+        if (web != null) {
+            web.evaluateJavascript("if(window.__kinox){window.__kinox.key(27);}", null);
+        } else super.onBackPressed();
     }
 }
