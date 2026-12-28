@@ -74,3 +74,47 @@ body.mobile button,body.mobile a,body.mobile input,body.mobile .focusable{-webki
 body.mobile input,body.mobile textarea{font-size:16px!important}body.mobile .scrollable{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 @media(max-width:390px){body.mobile .home-port-credit{font-size:19px!important}body.mobile .home-page>.bento:first-of-type{max-height:370px}body.mobile .poster-area .poster,body.mobile .poster-row .poster{flex-basis:104px!important;width:104px!important;min-width:104px!important;height:153px!important}body.mobile .home-tabs .tab-item{flex-basis:54px!important;min-width:54px!important}}
 @media(orientation:landscape) and (max-height:520px){body.mobile .home-pages{padding-top:54px!important}body.mobile .home-page>.bento:first-of-type{width:calc(55% - 18px)!important;aspect-ratio:16/9}body.mobile .home-tabs{height:58px!important}}
+
+/* ===== Tema estilo streaming oscuro (va al final para tener prioridad) ===== */
+body.mobile{--kx-bg:#141414;--kx-red:#e50914;--mobile-nav:60px;font-family:'Helvetica Neue',Roboto,'Segoe UI',Arial,sans-serif}
+body.mobile #screen-home{background:var(--kx-bg)}
+body.mobile #screen-home::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(80px + env(safe-area-inset-top));background:linear-gradient(rgba(0,0,0,.85),transparent);z-index:100;pointer-events:none}
+body.mobile .home-port-credit{color:var(--kx-red);letter-spacing:.5px}
+body.mobile .home-port-credit b{color:var(--kx-red)!important}
+
+/* Portada grande de borde a borde */
+body.mobile .home-pages:has(.home-page.is-current>.bento){padding-top:0!important}
+body.mobile .home-page>.bento{border-radius:4px!important;box-shadow:none;background:#222!important}
+body.mobile .home-page>.bento:first-of-type{width:100%!important;aspect-ratio:auto;height:min(72dvh,135vw)!important;max-height:640px;margin:0 0 8px!important;border-radius:0!important}
+body.mobile .home-page>.bento:first-of-type .bento-shade{background:linear-gradient(0deg,var(--kx-bg) 0,rgba(20,20,20,.75) 18%,transparent 50%)!important}
+body.mobile .home-page>.bento:first-of-type .bento-title{text-align:center;font-size:clamp(30px,9vw,44px)!important;font-weight:900!important;letter-spacing:-1px}
+
+/* Filas */
+body.mobile .kids-subtitle,body.mobile .explore-row-title{margin:14px 12px 0!important;font-size:17px!important;font-weight:700!important;color:#e5e5e5!important}
+body.mobile .poster-area,body.mobile .poster-row{gap:6px;padding:8px 12px 12px!important;scroll-padding-left:12px}
+body.mobile .poster-area .poster,body.mobile .poster-row .poster,body.mobile .free-tile,body.mobile .search-grid .poster{border-radius:4px!important;box-shadow:none;transition:transform .15s}
+body.mobile .poster:active,body.mobile .free-tile:active,body.mobile .bento:not(:first-of-type):active{transform:scale(.96)}
+
+/* Barra inferior */
+body.mobile .home-tabs{background:#000!important;border-top:1px solid #262626;box-shadow:none;backdrop-filter:none}
+body.mobile .home-tabs .tab-item{height:52px!important;opacity:.5}
+
+/* Detalle */
+body.mobile #screen-detail{background:var(--kx-bg);padding:0 12px 28px!important}
+body.mobile .detail-player{width:calc(100% + 24px)!important;margin:0 -12px 14px!important;border-radius:0}
+body.mobile .detail-title{font-weight:800!important}
+body.mobile .detail-btn{border:0!important;border-radius:4px;background:#2b2b2b!important;color:#fff!important;font-weight:700}
+body.mobile .detail-btn:first-child{flex-basis:100%;background:#fff!important;color:#000!important}
+body.mobile .detail-btn:first-child *{color:#000!important}
+body.mobile .detail-synopsis{color:#d2d2d2;overflow-y:auto}
+
+/* Búsqueda, ajustes y reproductor */
+body.mobile #screen-search,body.mobile #screen-settings{background:var(--kx-bg)}
+body.mobile input{background:#333!important;border:0!important;border-radius:4px!important;color:#fff!important}
+body.mobile .dialog-playsettings-box,body.mobile .dialog-addons-box{background:#181818!important;border-radius:8px!important}
+body.mobile .player-infobar,body.mobile .player-vod-infobar{background:linear-gradient(transparent,rgba(0,0,0,.92) 35%)!important}
+
+@media(orientation:landscape) and (max-height:520px){
+body.mobile .home-page>.bento:first-of-type{width:100%!important;height:85dvh!important}
+body.mobile .home-tabs{height:52px!important}
+}
