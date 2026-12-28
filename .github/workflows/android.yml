@@ -1,16 +1,19 @@
-name: Build Kinox Android
+name: Build Kinox Android APK
 
 on:
   workflow_dispatch:
   push:
     paths:
       - 'android/**'
+      - 'tools/**'
       - '.github/workflows/android.yml'
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Descargar proyecto
         uses: actions/checkout@v4
@@ -21,15 +24,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Instalar Android SDK
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Instalar SDK, NDK y CMake
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
-          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
-            "platform-tools" \
-            "platforms;android-35" \
-            "build-tools;35.0.0"
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;26.3.11579264' 'cmake;3.22.1'
+
+      - name: Instalar y verificar Node.js Mobile
+        run: |
+          bash tools/install-node-mobile.sh
+          test -s android/app/libnode/bin/arm64-v8a/libnode.so
+          test -s android/app/libnode/include/node/node.h
+          file android/app/libnode/bin/arm64-v8a/libnode.so
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -38,10 +45,11 @@ jobs:
 
       - name: Compilar APK
         working-directory: android
-        run: gradle assembleDebug
+        run: gradle --no-daemon assembleDebug
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: Kinox-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
