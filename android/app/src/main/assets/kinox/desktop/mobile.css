@@ -118,3 +118,58 @@ body.mobile .player-infobar,body.mobile .player-vod-infobar{background:linear-gr
 body.mobile .home-page>.bento:first-of-type{width:100%!important;height:85dvh!important}
 body.mobile .home-tabs{height:52px!important}
 }
+
+/* ===== Interfaz v2: solo presentación, sin cambios en funciones ===== */
+/* Inicio: cuadrícula estable en lugar de márgenes calculados */
+body.mobile .home-page.is-current{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;align-content:start;padding:0 10px 24px!important}
+body.mobile .home-page.is-current>*{grid-column:1/-1;min-width:0}
+body.mobile .home-page>.bento:nth-of-type(n+3){grid-column:auto;display:block;width:100%!important;aspect-ratio:16/10;margin:0 0 8px!important}
+body.mobile .home-page>.bento:nth-of-type(2){width:100%!important;aspect-ratio:16/9;margin:0 0 8px!important}
+body.mobile .home-page>.bento:nth-of-type(n+2) .bento-title{font-size:14px!important;left:9px!important;right:9px!important;bottom:8px!important}
+body.mobile .home-page>.bento:first-of-type{width:calc(100% + 20px)!important;margin:0 -10px 10px!important}
+body.mobile .home-page>.bento:first-of-type .bento-title{bottom:76px!important}
+/* Botón visual: el toque lo recibe la portada y abre su ficha, como antes */
+body.mobile .home-page>.bento:first-of-type::after{content:"ⓘ  Más información";display:block!important;position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;padding:11px 24px;border-radius:4px;background:#fff;color:#000;font-size:14px;font-weight:700}
+body.mobile .home-page>.poster-area,body.mobile .home-page>.poster-row{margin:0 -10px!important;width:calc(100% + 20px)!important}
+
+/* Ficha: video, datos, Reproducir y acciones en fila */
+body.mobile #screen-detail.is-active{display:flex!important;flex-direction:column}
+body.mobile #screen-detail>*{flex:0 0 auto}
+body.mobile #screen-detail>.detail-player{order:1}
+body.mobile #screen-detail>.detail-left{order:2}
+body.mobile #screen-detail>.detail-buttons{order:3}
+body.mobile #screen-detail>.detail-bottom{order:4}
+body.mobile .detail-buttons .detail-btn{flex:1 1 0!important;min-width:0!important;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 2px!important;background:transparent!important;color:#d2d2d2!important;font-size:11px;font-weight:500;text-align:center}
+body.mobile .detail-buttons .detail-btn>*{position:static!important;margin:0!important}
+body.mobile .detail-buttons .detail-btn img,body.mobile .detail-buttons .detail-btn-icon,body.mobile .detail-buttons .detail-btn-icon svg{width:22px!important;height:22px!important}
+body.mobile .detail-buttons .detail-btn[data-kind="fullscreen"]{order:-1;flex:1 0 100%!important;flex-direction:row;min-height:46px;gap:8px;background:#fff!important;color:#000!important;font-size:15px;font-weight:700}
+body.mobile .detail-buttons .detail-btn[data-kind="fullscreen"] *{color:#000!important}
+body.mobile .detail-buttons .detail-btn[data-kind="fullscreen"] img{filter:brightness(0)}
+body.mobile .detail-buttons .detail-btn.is-selected,body.mobile .detail-buttons .detail-btn.is-on{color:#fff!important;box-shadow:inset 0 -3px var(--kx-red)}
+
+@media(orientation:landscape) and (max-height:520px){
+body.mobile .home-page>.bento:first-of-type{width:calc(100% + 20px)!important;height:85dvh!important}
+}
+
+/* ===== v3: ajustes de encaje ===== */
+/* Las carátulas del inicio traen posición fija desde app.js: se acomodan de 3 en 3 */
+body.mobile.desktop .home-page.is-current{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:6px}
+body.mobile.desktop .home-page.is-current>*{grid-column:1/-1;position:relative!important;left:auto!important;top:auto!important}
+body.mobile.desktop .home-page.is-current>.bento:nth-of-type(n+3){grid-column:span 3}
+body.mobile.desktop .home-page.is-current>.poster{grid-column:span 2;width:100%!important;height:auto!important;aspect-ratio:2/3;margin:0 0 6px!important;border-radius:4px!important;overflow:hidden}
+/* Cabecera */
+body.mobile.desktop .home-port-credit{left:14px!important;right:auto!important;transform:none!important}
+body.mobile.desktop .home-notify .notify-wifi,body.mobile.desktop .home-notify .notify-time,body.mobile.desktop .home-notify .notify-divider{display:none!important}
+body.mobile.desktop #app>:is(.desktop-back,#desktop-back),body.mobile.desktop #app>:is(.desktop-history,#desktop-history){top:calc(56px + env(safe-area-inset-top))!important;width:auto!important;height:32px!important;min-height:0!important;padding:0 12px!important;font-size:12px!important;border-radius:16px!important}
+body.mobile.desktop #app>:is(.desktop-back,#desktop-back){left:12px!important;right:auto!important}
+body.mobile.desktop #app>:is(.desktop-history,#desktop-history){left:auto!important;right:12px!important}
+/* Etiquetas de ranking */
+body.mobile.desktop .rank-badge{font-size:9px!important;padding:3px 6px!important;height:auto!important;line-height:12px!important;top:6px!important;right:6px!important;left:auto!important;max-width:calc(100% - 12px);overflow:hidden;white-space:nowrap}
+body.mobile.desktop .bento:first-of-type .rank-badge{top:100px!important;right:12px!important}
+body.mobile.desktop .rank-badge{bottom:auto!important;width:auto!important}
+/* Ficha: tamaños de texto */
+body.mobile.desktop #screen-detail .detail-synopsis,body.mobile.desktop #screen-detail .detail-synopsis *{font-size:13px!important;line-height:19px!important}
+body.mobile.desktop #screen-detail .detail-buttons .detail-btn>span{font-size:11px!important;line-height:14px!important;white-space:normal!important;width:auto!important;max-width:100%}
+body.mobile.desktop #screen-detail .detail-buttons .detail-btn[data-kind="fullscreen"]>span{font-size:15px!important}
+body.mobile.desktop #screen-detail .detail-switch{display:none!important}
+body.mobile.desktop #screen-detail .detail-bottom [class*=title]{font-size:17px!important;line-height:22px!important}
