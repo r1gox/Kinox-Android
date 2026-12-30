@@ -14,7 +14,7 @@
         if (!self.cancelled && self.onservicecallback) self.onservicecallback(JSON.stringify(result));
       }).catch(function () {
         if (!self.cancelled && self.onservicecallback) self.onservicecallback(JSON.stringify({
-          returnValue: false, errorText: 'No se pudo contactar con el servicio local de Windows'
+          returnValue: false, errorText: 'No se pudo contactar con el servicio local'
         }));
       });
     };

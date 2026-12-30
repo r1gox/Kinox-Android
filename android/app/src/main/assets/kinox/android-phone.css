@@ -191,7 +191,7 @@
   .search-nav { position:relative !important; left:auto !important; top:auto !important;
     width:100% !important; height:auto !important; padding:8px !important; font-size:12px !important; }
   /* Configuración: lista vertical con panel debajo. */
-  #screen-settings { display:flex !important; flex-direction:column !important; overflow:hidden !important; }
+  #screen-settings.is-active { display:flex !important; flex-direction:column !important; overflow:hidden !important; }
   .settings-menu { position:relative !important; left:auto !important; top:auto !important;
     width:100% !important; height:auto !important; min-height:54px !important;
     display:flex !important; overflow-x:auto !important; overflow-y:hidden !important;

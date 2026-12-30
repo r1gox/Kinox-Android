@@ -34,6 +34,12 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient());
+        web.addJavascriptInterface(new Object() {
+            @android.webkit.JavascriptInterface public void setVideo(boolean on) {
+                runOnUiThread(() -> applyScreen(on));
+            }
+        }, "KinoxNative");
+        applyScreen(false);
         startLocalNode();
     }
 
@@ -85,7 +91,40 @@ public class MainActivity extends Activity {
         for (String child : children) copyAssetFolder(assets, from + "/" + child, new File(to, child));
     }
 
+    private boolean video = false;
+
+    private void applyScreen(boolean on) {
+        video = on;
+        setRequestedOrientation(on ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                                   : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        int flags = android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+        if (on) flags |= android.view.View.SYSTEM_UI_FLAG_FULLSCREEN
+                | android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+        getWindow().getDecorView().setSystemUiVisibility(flags);
+    }
+
+    @Override public void onWindowFocusChanged(boolean focus) {
+        super.onWindowFocusChanged(focus);
+        if (focus) applyScreen(video);
+    }
+
+    @Override protected void onPause() {
+        web.evaluateJavascript("var v=document.getElementById('player-video'); if(v) v.pause();", null);
+        web.onPause();
+        super.onPause();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        web.onResume();
+    }
+
     @Override public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
+        web.evaluateJavascript("!!(window.kinoxBack && window.kinoxBack())", used -> {
+            if (!"true".equals(used)) finish();
+        });
     }
 }

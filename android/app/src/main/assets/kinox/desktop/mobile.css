@@ -173,3 +173,101 @@ body.mobile.desktop #screen-detail .detail-buttons .detail-btn>span{font-size:11
 body.mobile.desktop #screen-detail .detail-buttons .detail-btn[data-kind="fullscreen"]>span{font-size:15px!important}
 body.mobile.desktop #screen-detail .detail-switch{display:none!important}
 body.mobile.desktop #screen-detail .detail-bottom [class*=title]{font-size:17px!important;line-height:22px!important}
+
+/* ===== Android: sin elementos de PC ===== */
+body.mobile *{-webkit-tap-highlight-color:transparent}
+body.mobile{user-select:none;overscroll-behavior:none}
+body.mobile input,body.mobile textarea{user-select:text}
+body.mobile.kinox-native #desktop-back{display:none!important}
+body.mobile #desktop-status{display:none!important}
+body.mobile.desktop #app>#desktop-history{width:36px!important;height:36px!important;padding:8px!important;border:0!important;background:rgba(0,0,0,.5)!important}
+body.mobile.desktop #app>#desktop-history span{display:none}
+body.mobile.desktop #app>#desktop-history svg{width:20px;height:20px}
+/* Barra inferior a todo lo ancho (anula android-phone.css) */
+body.mobile.desktop #screen-home .home-tabs{left:0!important;right:0!important;bottom:0!important;width:100%!important;height:calc(58px + env(safe-area-inset-bottom))!important;padding:2px 0 env(safe-area-inset-bottom)!important;margin:0!important;border-radius:0!important;gap:0!important;box-sizing:border-box;transform:none!important}
+body.mobile.desktop #screen-home .home-tabs .tab-item{flex:1 1 0!important;min-width:0!important;padding:0!important}
+body.mobile.desktop #screen-home .home-pages{height:calc(100% - 58px - env(safe-area-inset-bottom))!important}
+/* Controles del reproductor en teléfono */
+body.mobile.desktop #screen-player .pi-actions{display:flex!important;gap:6px;overflow-x:auto}
+body.mobile.desktop #screen-player .pi-actions>.pi-act{flex:0 0 auto!important;position:relative!important;left:auto!important;top:auto!important;width:auto!important;min-width:44px;height:40px!important;padding:0 10px!important;margin:0!important;display:flex;align-items:center;gap:5px}
+body.mobile.desktop #screen-player .pi-act-label{font-size:12px!important;width:auto!important;position:static!important}
+body.mobile.desktop #screen-home .home-tabs{overflow-x:auto!important;justify-content:flex-start!important}
+body.mobile.desktop #screen-home .home-tabs .tab-item{flex:1 0 68px!important}
+
+/* ===== Teléfono: nada de pantallas ocultas ni anchos de PC ===== */
+body.mobile.desktop .screen:not(.is-active){display:none!important}
+body.mobile.desktop .home-page.is-current>*{max-width:100%!important;box-sizing:border-box}
+body.mobile.desktop .home-page.is-current>.poster-row{display:flex!important;overflow-x:auto;height:auto!important}
+body.mobile.desktop .home-page.is-current>.poster-row>.poster{flex:0 0 31%;position:relative!important;left:auto!important;top:auto!important;width:31%!important;height:auto!important;aspect-ratio:2/3}
+body.mobile.desktop .home-page>.desktop-more{width:100%!important;height:44px!important;font-size:14px!important}
+/* TV en vivo, Radio, IPTV y Videoteca */
+body.mobile.desktop .home-page :is(.live-tv,.live-focus,.live-dock,.live-dock-bar,.live-dock-cats,.live-tv-brand,.radio-wrap,.radio-hero,.radio-cats,.radio-state,.radio-grid,.ml-wrap,.ml-head,.ml-grid,.ml-m3u){width:100%!important;max-width:100%!important;left:auto!important;box-sizing:border-box}
+body.mobile.desktop .radio-cats,body.mobile.desktop .live-dock-cats{display:flex!important;overflow-x:auto}
+body.mobile.desktop .radio-hero{overflow:hidden}
+body.mobile.desktop .radio-country{left:auto!important;right:10px!important}
+body.mobile.desktop .radio-retry{left:50%!important;transform:translateX(-50%)}
+body.mobile.desktop .radio-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;height:auto!important}
+body.mobile.desktop .radio-grid>*{position:relative!important;left:auto!important;top:auto!important;width:auto!important}
+body.mobile.desktop .ml-head{display:flex!important;flex-wrap:wrap;gap:8px;height:auto!important;padding:8px 0}
+body.mobile.desktop .ml-head>*{position:static!important;width:auto!important;max-width:100%;height:auto!important}
+body.mobile.desktop .ml-head-text{flex:1 1 200px}
+body.mobile.desktop .ml-head-actions{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px}
+body.mobile.desktop .home-page .live-tv{height:auto!important;min-height:0!important}
+body.mobile.desktop .home-page .live-focus{display:none!important}
+body.mobile.desktop .radio-country{position:static!important;width:max-content!important;height:40px!important;margin:8px 0 0}
+/* Ajustes e Historial: menú arriba y contenido debajo */
+body.mobile.desktop #screen-settings.is-active{display:flex!important;flex-direction:column!important;padding-top:96px!important;box-sizing:border-box}
+body.mobile.desktop #screen-settings>#settings-menu{position:static!important;width:100%!important;height:auto!important;max-height:34%!important;flex:0 0 auto;overflow-y:auto}
+body.mobile.desktop #screen-settings>#settings-right{position:static!important;width:100%!important;height:auto!important;flex:1 1 0;min-height:0;overflow-y:auto;padding:12px!important;box-sizing:border-box}
+/* El botón de la portada heredaba tamaño y borde del marco de foco de PC */
+body.mobile.desktop .home-page>.bento:first-of-type::after{top:auto!important;right:auto!important;bottom:18px!important;left:50%!important;width:max-content!important;height:auto!important;border:0!important;box-shadow:none!important;opacity:1!important;transform:translateX(-50%)!important;animation:none!important}
+
+/* ===== TV en vivo en teléfono ===== */
+body.mobile.desktop #screen-home .home-page-tv.is-current{display:flex!important;flex-direction:column;padding:56px 0 0!important;overflow-y:auto}
+body.mobile.desktop .home-page-tv>*{flex:0 0 auto;position:relative!important;left:auto!important;top:auto!important;width:100%!important;margin:0!important}
+body.mobile.desktop .home-page-tv>:is(.live-tv,.live-arrow-up,.live-arrow-down,.live-focus){display:none!important}
+body.mobile.desktop .home-page-tv>.live-main{height:auto!important;min-height:0!important;aspect-ratio:16/9}
+body.mobile.desktop .home-page-tv>.live-search{order:1;height:52px!important;padding:5px 10px;box-sizing:border-box}
+body.mobile.desktop .home-page-tv .live-search-input{width:100%!important;height:42px!important;font-size:14px!important}
+body.mobile.desktop .home-page-tv .live-search svg{display:none}
+body.mobile.desktop .home-page-tv>.live-dock{order:2;height:auto!important}
+body.mobile.desktop .home-page-tv .live-dock :is(.live-dock-bar,.live-dock-cats){position:static!important;height:auto!important;display:flex!important;gap:6px;overflow-x:auto;padding:4px 10px!important;margin:0!important}
+body.mobile.desktop .home-page-tv .live-dock :is(.live-dock-bar,.live-dock-cats)>*{flex:0 0 auto;font-size:12px!important;height:34px!important;width:auto!important}
+body.mobile.desktop .home-page-tv>.live-list{order:3;height:auto!important;overflow:visible!important;padding:8px 10px 16px!important;box-sizing:border-box}
+body.mobile.desktop .live-list .live-row{display:flex!important;align-items:center;gap:10px;position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:58px!important;box-sizing:border-box}
+body.mobile.desktop .live-list .live-row>*{position:static!important;margin:0!important;transform:none!important}
+body.mobile.desktop .live-row .row-num{flex:0 0 30px;width:30px!important;font-size:12px!important}
+body.mobile.desktop .live-row .row-icon{flex:0 0 44px;width:44px!important;height:44px!important}
+body.mobile.desktop .live-row .row-name{flex:1 1 0;min-width:0;width:auto!important;font-size:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.mobile.desktop .live-row .row-play{display:none!important}
+
+/* ===== Reproductor ===== */
+body.mobile.desktop #screen-player :is(#player-stage,.player-video){position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important}
+body.mobile.desktop #screen-player .player-video{object-fit:contain}
+body.mobile.desktop #screen-player .player-frame{display:none!important}
+body.mobile.desktop #screen-player .player-infobar{height:auto!important;top:auto!important;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:28px 14px calc(10px + env(safe-area-inset-bottom))!important;box-sizing:border-box}
+body.mobile.desktop #screen-player .player-infobar.is-visible,body.mobile.desktop #screen-player .player-infobar.is-show{display:flex!important}
+body.mobile.desktop #screen-player .player-infobar>*{position:static!important;width:auto!important;height:auto!important;margin:0!important;font-size:12px!important;line-height:18px!important;transform:none!important}
+body.mobile.desktop #screen-player .player-infobar>.pi-logo{width:56px!important;height:36px!important;background-size:contain!important;background-repeat:no-repeat!important}
+body.mobile.desktop #screen-player .player-infobar .pi-logo img{width:100%!important;height:100%!important;object-fit:contain}
+body.mobile.desktop #screen-player .player-infobar .pi-namerow *{position:static!important;font-size:14px!important}
+body.mobile.desktop #screen-player .player-infobar>.pi-actions{width:100%!important;align-items:center}
+body.mobile.desktop #screen-player .player-vod-infobar .vod-infobar-tips{display:none!important}
+body.mobile.desktop #screen-player .player-vod-infobar :is(.vod-infobar-content,.vod-seekbar-row,.vod-bottom-row){position:static!important;width:100%!important;height:auto!important;font-size:12px!important}
+body.mobile.desktop #screen-player .vod-seekbar-row{display:flex!important;align-items:center;gap:8px}
+body.mobile.desktop #screen-player .vod-seekbar{flex:1;position:relative!important;width:auto!important}
+body.mobile.desktop .home-page-tv .live-search-input{position:static!important;margin:0!important;padding:0 12px!important;box-sizing:border-box}
+
+/* ===== Perfil / Ajustes en teléfono ===== */
+body.mobile.desktop #screen-settings>#settings-menu{padding:8px!important;display:flex!important;flex-direction:row!important;gap:6px;overflow-x:auto;overflow-y:hidden;min-height:58px}
+body.mobile.desktop #settings-menu>.settings-item{flex:0 0 auto;position:static!important;margin:0!important;width:auto!important}
+body.mobile.desktop #settings-right .settings-panel{position:static!important;width:100%!important;max-width:100%!important;height:auto!important;margin:0!important;padding:0!important}
+body.mobile.desktop #settings-right .settings-panel *{max-width:100%;box-sizing:border-box}
+body.mobile.desktop #settings-right :is(.sp-title,.sp-card,.acct-card,.acct-head,.acct-form,.acct-field,.acct-input-box){position:static!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;margin-left:0!important;margin-right:0!important;transform:none!important}
+body.mobile.desktop #settings-right :is(.acct-card,.sp-card){padding:16px!important;margin-top:12px!important}
+body.mobile.desktop #settings-right .acct-head{display:flex;align-items:center;gap:12px}
+body.mobile.desktop #settings-right .acct-head-text{min-width:0;flex:1}
+body.mobile.desktop #settings-right .acct-title{font-size:18px!important;line-height:24px!important}
+body.mobile.desktop #settings-right .acct-sub{font-size:12px!important;line-height:17px!important}
+body.mobile.desktop #settings-right :is(.acct-input,.acct-submit,.acct-logout){width:100%!important;height:44px!important;font-size:14px!important}
+body.mobile.desktop #settings-right .acct-input{padding:0 12px!important}
