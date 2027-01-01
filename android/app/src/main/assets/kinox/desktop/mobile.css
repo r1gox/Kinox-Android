@@ -271,3 +271,283 @@ body.mobile.desktop #settings-right .acct-title{font-size:18px!important;line-he
 body.mobile.desktop #settings-right .acct-sub{font-size:12px!important;line-height:17px!important}
 body.mobile.desktop #settings-right :is(.acct-input,.acct-submit,.acct-logout){width:100%!important;height:44px!important;font-size:14px!important}
 body.mobile.desktop #settings-right .acct-input{padding:0 12px!important}
+
+/* ===== v7: según capturas del teléfono ===== */
+/* Ficha: la vista previa (screen-player.is-mini) queda fija arriba, sobre su hueco */
+body.mobile.desktop #screen-detail.is-active{padding-top:0!important}
+body.mobile.desktop #screen-detail>.detail-player{order:0!important;position:sticky!important;top:0!important;z-index:5;background:#000}
+body.mobile.desktop #screen-player.is-mini{position:fixed!important;left:0!important;top:0!important;right:0!important;bottom:auto!important;width:100%!important;height:56.25vw!important;overflow:hidden;transform:none!important}
+body.mobile.desktop #screen-player.is-mini :is(.player-infobar,.player-vod-infobar){display:none!important}
+/* Película/serie: barra abajo */
+body.mobile.desktop #screen-player:not(.is-mini) .player-vod-infobar{top:auto!important;bottom:0!important;left:0!important;height:auto!important;transform:none!important;box-sizing:border-box;border-radius:0!important;margin:0!important}
+body.mobile.desktop #screen-player .vod-infobar-content{margin:0!important;border-radius:0!important;background:transparent!important;border:0!important}
+/* Diagnóstico de red */
+body.mobile.desktop #settings-right .settings-panel [class*="dg-"]{position:static!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;max-height:none!important;margin-left:0!important;transform:none!important;overflow:visible!important}
+body.mobile.desktop #settings-right .dg-row{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:10px 0!important;font-size:12px!important;line-height:18px!important;border-bottom:1px solid #262626}
+body.mobile.desktop #settings-right .dg-row>span{font-size:12px!important;line-height:18px!important;min-width:0;overflow-wrap:anywhere}
+body.mobile.desktop #settings-right .dg-row>:is(.dg-host,.dg-ip){flex:1 0 100%}
+body.mobile.desktop #settings-right .settings-panel :is(p,button,[class*="sp-desc"],[class*="sp-sub"],[class*="sp-btn"]){position:static!important;width:100%!important;height:auto!important;min-height:36px;margin:8px 0!important;font-size:13px!important;line-height:19px!important;transform:none!important}
+/* TV en vivo */
+body.mobile.desktop #screen-home .home-page-tv.is-current{padding-top:96px!important}
+body.mobile.desktop .home-page-tv>*{right:auto!important;transform:none!important}
+body.mobile.desktop .home-page-tv .live-dock input[type=range]{width:90px!important}
+
+/* ===== v8 ===== */
+/* Inicio tipo streaming: filas que se deslizan */
+body.mobile.desktop .home-page>.kx-row{grid-column:1/-1;display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:4px 10px 6px;margin:0 -10px;width:calc(100% + 20px)!important;max-width:none!important;scrollbar-width:none}
+body.mobile.desktop .kx-row>.poster{flex:0 0 29vw;position:relative!important;left:auto!important;top:auto!important;width:29vw!important;height:43vw!important;margin:0!important;border-radius:4px!important;overflow:hidden}
+body.mobile.desktop .kx-row>.bento{flex:0 0 62vw;position:relative!important;left:auto!important;top:auto!important;width:62vw!important;height:35vw!important;margin:0!important}
+body.mobile.desktop .home-page>.bento:first-of-type{height:min(62dvh,130vw)!important}
+/* Idioma y subtítulos: hoja inferior */
+body.mobile.desktop #dialog-playsettings{left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;position:fixed!important;z-index:30000!important}
+body.mobile.desktop #dialog-playsettings .dialog-playsettings-box{position:absolute!important;left:0!important;top:auto!important;bottom:0!important;width:100%!important;height:auto!important;max-height:82vh;overflow-y:auto;transform:none!important;box-sizing:border-box;padding:8px 14px 16px!important}
+body.mobile.desktop #dialog-playsettings :is(.dps-header,.dps-body,.dps-row,.dps-label,.dps-options){position:static!important;width:100%!important;height:auto!important;max-height:none!important;margin:0!important;padding:4px 0!important}
+body.mobile.desktop #dialog-playsettings .dps-row:not(.is-hidden){display:block!important}
+body.mobile.desktop #dialog-playsettings .dps-options{display:flex!important;flex-wrap:wrap;gap:8px}
+body.mobile.desktop #dialog-playsettings .dps-btn{position:static!important;width:auto!important;height:38px!important;font-size:13px!important}
+/* Quizás te guste: fila compacta */
+body.mobile.desktop #screen-detail .dd-related{display:flex!important;gap:8px;overflow-x:auto;width:100%!important;height:auto!important;position:static!important}
+body.mobile.desktop #screen-detail .dd-related>.cell{flex:0 0 28vw;position:relative!important;left:auto!important;top:auto!important;width:28vw!important;height:auto!important;margin:0!important}
+body.mobile.desktop #screen-detail .dd-related>.cell *{max-width:100%;font-size:11px!important}
+body.mobile.desktop #screen-detail .dd-related>.cell :is(.poster,img){position:static!important;width:28vw!important;height:42vw!important;object-fit:cover}
+/* Radio compacta */
+body.mobile.desktop .radio-hero{height:auto!important;min-height:0!important;padding:12px!important}
+body.mobile.desktop .radio-hero :is(h1,h2,[class*=title]){font-size:22px!important;line-height:26px!important}
+body.mobile.desktop .radio-hero *{font-size:12px!important}
+body.mobile.desktop .radio-hero :is(h1,h2,[class*=title]){font-size:22px!important}
+body.mobile.desktop .radio-wrap :is(.radio-cats,.radio-state) *{font-size:12px!important}
+body.mobile.desktop .radio-grid>*{height:auto!important;min-height:0!important;font-size:12px!important}
+body.mobile.desktop .radio-grid img{max-width:56px!important;max-height:56px!important}
+/* Configuración global */
+body.mobile.desktop #settings-right .pb-row{position:static!important;display:block!important;width:100%!important;height:auto!important;margin:0!important;padding:8px 0!important;left:auto!important;top:auto!important}
+body.mobile.desktop #settings-right .pb-row>*{position:static!important;width:auto!important;height:auto!important;font-size:13px!important;line-height:20px!important;margin:0!important;transform:none!important}
+body.mobile.desktop #settings-right .pb-row>:not(.pb-label){display:flex;flex-wrap:wrap;gap:6px;margin-top:4px!important}
+body.mobile.desktop #settings-right .pb-row button{width:auto!important;height:34px!important;font-size:12px!important;position:static!important}
+body.mobile.desktop #settings-right :is(.sp-title,.sp-global-note,.sp-subtitle-h){position:static!important;height:auto!important;font-size:14px!important;line-height:20px!important}
+body.mobile.desktop #settings-right .sp-hr{display:none!important}
+body.mobile.desktop #screen-detail>.detail-bottom,body.mobile.desktop #screen-detail .detail-bottom>*{align-self:stretch;width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;left:auto!important}
+
+/* ===== v9: barrido de todas las secciones ===== */
+/* Paneles del perfil: flujo normal, una columna, tamaños de teléfono */
+body.mobile.desktop #screen-settings.is-active{padding-top:56px!important}
+body.mobile.desktop #settings-menu>*{font-size:12px!important;height:40px!important}
+body.mobile.desktop #settings-right .settings-panel :is([class*="pl-"],[class*="fb-"],[class*="about"],.share-copy,.history-tabs,.history-rule,.history-total,.history-grid,.sp-title){position:static!important;left:auto!important;top:auto!important;right:auto!important;width:auto!important;height:auto!important;max-width:100%!important;margin:0 0 10px!important;transform:none!important}
+body.mobile.desktop #settings-right .settings-panel :is(.sp-title,.pl-title,.fb-title){font-size:17px!important;line-height:23px!important}
+body.mobile.desktop #settings-right .settings-panel :is([class*="pl-"],[class*="fb-"],[class*="about"],.share-copy):not(.sp-title,.pl-title,.fb-title,.pl-box){font-size:13px!important;line-height:19px!important}
+body.mobile.desktop #settings-right .sp-hr,body.mobile.desktop #settings-right .history-rule{display:none!important}
+body.mobile.desktop #settings-right .pl-boxes{display:flex!important;align-items:center;gap:6px}
+body.mobile.desktop #settings-right .pl-box{width:44px!important;height:48px!important;font-size:20px!important;margin:0!important}
+body.mobile.desktop #settings-right .history-tabs{display:flex!important;gap:8px}
+body.mobile.desktop #settings-right .history-tabs>*{position:static!important;width:auto!important;height:34px!important;font-size:13px!important;line-height:34px!important;padding:0 14px!important}
+body.mobile.desktop #settings-right .history-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.mobile.desktop #settings-right .history-grid>*{position:relative!important;left:auto!important;top:auto!important;width:100%!important}
+body.mobile.desktop #settings-right .dg-head{display:none!important}
+/* Búsqueda: teclado del teléfono en lugar del teclado de TV */
+body.mobile.desktop #screen-search.is-active{display:flex!important;flex-direction:column;overflow-y:auto;padding:56px 10px 16px!important;box-sizing:border-box}
+body.mobile.desktop #search-keyboard{display:none!important}
+body.mobile.desktop #desktop-search-input{position:static!important;flex:0 0 44px;width:100%!important;height:44px!important;font-size:15px!important;margin:0 0 10px!important;padding:0 12px!important;box-sizing:border-box}
+body.mobile.desktop #screen-search>:is(#search-hot,#search-results){position:static!important;width:100%!important;height:auto!important;flex:0 0 auto;margin:0!important}
+body.mobile.desktop #screen-search :is(.search-hot-title,.search-hot-refresh,.search-hot-total,.search-nav,.search-grid,.search-empty,.filter-panel){position:static!important;width:100%!important;height:auto!important;font-size:13px!important;margin:0 0 8px!important}
+body.mobile.desktop #screen-search .filter-row{position:static!important;display:flex!important;flex-direction:column;height:auto!important;width:100%!important;gap:4px;margin-bottom:8px!important}
+body.mobile.desktop #screen-search .filter-row>*{position:static!important;width:100%!important;height:auto!important;font-size:12px!important}
+body.mobile.desktop #screen-search .filter-chips{display:flex!important;overflow-x:auto;gap:6px}
+body.mobile.desktop #screen-search .filter-chip{position:static!important;flex:0 0 auto;height:32px!important;width:auto!important;font-size:12px!important}
+/* Cabeceras de IPTV y Videoteca, avisos de Radio */
+body.mobile.desktop .home-page.is-current :is(.ml-wrap,.radio-wrap){padding-top:40px!important;height:auto!important}
+body.mobile.desktop .ml-title,body.mobile.desktop .ml-empty-title{font-size:19px!important;line-height:24px!important}
+body.mobile.desktop :is(.ml-head,.ml-empty) *{font-size:12px!important}
+body.mobile.desktop .ml-head .ml-title{font-size:19px!important}
+body.mobile.desktop .ml-empty-icon svg{width:40px!important;height:40px!important}
+body.mobile.desktop .radio-state{display:flex!important;flex-direction:column;align-items:center;gap:8px;height:auto!important}
+body.mobile.desktop .radio-state>*{position:static!important;transform:none!important}
+body.mobile.desktop .radio-orb{display:none!important}
+body.mobile.desktop .acct-avatar svg{width:28px!important;height:28px!important}
+body.mobile.desktop .acct-avatar{width:48px!important;height:48px!important}
+body.mobile.desktop #screen-settings.is-active{padding-top:100px!important}
+body.mobile.desktop #screen-search>#search-keyboard{display:block!important;position:static!important;width:100%!important;height:auto!important;flex:0 0 auto}
+body.mobile.desktop #search-keyboard>:not(#desktop-search-input):not(:has(#desktop-search-input)){display:none!important}
+body.mobile.desktop #screen-search .hot-tabs{position:static!important;display:flex!important;gap:6px;overflow-x:auto;width:100%!important;height:auto!important;margin:0 0 8px!important}
+body.mobile.desktop #screen-search .hot-tab{position:static!important;flex:0 0 auto;width:auto!important;height:32px!important;line-height:32px!important;padding:0 12px!important;font-size:12px!important}
+body.mobile.desktop #screen-search .filter-panel{min-height:0!important}
+body.mobile.desktop #screen-search .filter-row{min-height:0!important;padding:4px 0!important}
+body.mobile.desktop #screen-search.is-active{padding-top:100px!important}
+body.mobile.desktop #screen-search .filter-row>*{min-height:0!important;line-height:18px!important;flex:0 0 auto!important;padding-top:0!important;padding-bottom:0!important}
+body.mobile.desktop #screen-search .filter-chips{height:40px!important}
+body.mobile.desktop #settings-right .acct-avatar{flex:0 0 48px!important;border-radius:50%}
+
+/* ===== v10: series, recomendaciones y lista de capítulos ===== */
+body.mobile.desktop #screen-detail .dd-section{position:static!important;width:100%!important;height:auto!important;margin:0 0 18px!important;padding:0!important}
+body.mobile.desktop #screen-detail .dd-section>*{position:static!important;width:100%!important;height:auto!important;max-height:none!important;margin-left:0!important}
+body.mobile.desktop #screen-detail .dd-title{font-size:16px!important;line-height:22px!important;margin:0 0 8px!important}
+body.mobile.desktop #screen-detail .dd-section .detail-season{width:auto!important;display:inline-flex;align-items:center;gap:8px;height:36px!important;font-size:13px!important}
+body.mobile.desktop #screen-detail .detail-ranges{display:flex!important;gap:6px;overflow-x:auto}
+body.mobile.desktop #screen-detail .detail-range{position:static!important;flex:0 0 auto;width:auto!important;height:32px!important;line-height:32px!important;padding:0 12px!important;font-size:12px!important}
+body.mobile.desktop #screen-detail .dd-grid:not(.dd-related){display:flex!important;flex-direction:column;gap:6px;overflow:visible!important}
+body.mobile.desktop #screen-detail .detail-episode{position:static!important;display:flex!important;align-items:center;gap:10px;width:100%!important;height:auto!important;min-height:52px;box-sizing:border-box;padding:6px 8px!important}
+body.mobile.desktop #screen-detail .detail-episode>*{position:static!important;margin:0!important;width:auto!important;height:auto!important;font-size:12px!important}
+body.mobile.desktop #screen-detail .detail-episode>:not(.ep-num,.ep-play,.ep-now){flex:1;min-width:0}
+body.mobile.desktop #screen-detail .detail-episode .ep-play{flex:0 0 24px;width:24px!important;height:24px!important;opacity:1;transform:none}
+body.mobile.desktop #screen-detail .detail-episode svg{width:14px!important;height:14px!important}
+body.mobile.desktop #screen-detail .detail-grid{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap;overflow-x:auto;gap:8px;width:100%!important;height:auto!important}
+body.mobile.desktop #screen-detail .detail-grid>.cell{position:static!important;flex:0 0 30vw;width:30vw!important;height:auto!important;margin:0!important}
+body.mobile.desktop #screen-detail .detail-grid>.cell>*{position:relative!important;left:auto!important;top:auto!important;width:100%!important;margin:0!important}
+body.mobile.desktop #screen-detail .detail-grid>.cell>:not(.d-name){height:45vw!important;overflow:hidden;border-radius:4px}
+body.mobile.desktop #screen-detail .detail-grid .d-name{height:auto!important;font-size:11px!important;line-height:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Lista de capítulos dentro del reproductor */
+body.mobile.desktop #player-episodes{left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;box-sizing:border-box;padding:10px!important;transform:none;flex-direction:column}
+body.mobile.desktop #player-episodes.is-active{display:flex!important}
+body.mobile.desktop #player-episodes :is(.pe-head,.pe-body,.pe-seasons-col,.pe-seasons,.pe-col-label,.pe-title,.pe-sub){position:static!important;width:100%!important;height:auto!important;margin:0 0 4px!important;font-size:12px!important}
+body.mobile.desktop #player-episodes .pe-title{font-size:15px!important}
+body.mobile.desktop #player-episodes .pe-body{display:flex!important;flex-direction:column;flex:1;min-height:0}
+body.mobile.desktop #player-episodes .pe-col-label{display:none}
+body.mobile.desktop #player-episodes .pe-seasons{display:flex!important;gap:6px;overflow-x:auto}
+body.mobile.desktop #player-episodes .pe-season{position:static!important;flex:0 0 auto;width:auto!important;height:30px!important;line-height:30px!important;padding:0 10px!important;font-size:12px!important}
+body.mobile.desktop #player-episodes .pe-body>:not(.pe-seasons-col),body.mobile.desktop #player-episodes .pe-episodes{position:static!important;width:100%!important;height:auto!important;flex:1;min-height:0;overflow-y:auto}
+body.mobile.desktop #player-episodes .pe-ep{position:static!important;display:flex!important;gap:8px;align-items:center;width:100%!important;height:auto!important;padding:5px!important;margin:0 0 4px!important}
+body.mobile.desktop #player-episodes .pe-ep>*{position:static!important;margin:0!important;font-size:11px!important}
+body.mobile.desktop #player-episodes .pe-thumb{flex:0 0 96px;width:96px!important;height:54px!important;overflow:hidden}
+body.mobile.desktop #player-episodes .pe-thumb img{width:100%!important;height:100%!important;object-fit:cover}
+body.mobile.desktop #player-episodes .pe-info{flex:1;min-width:0;width:auto!important}
+body.mobile.desktop #player-episodes .pe-info>*{font-size:11px!important;line-height:14px!important}
+body.mobile.desktop #player-episodes .pe-name{font-size:13px!important}
+body.mobile.desktop #player-episodes .pe-desc{max-height:28px;overflow:hidden}
+/* Siguiente capítulo y controles */
+body.mobile.desktop #screen-player .next-ep-card{right:10px!important;left:auto!important;width:auto!important;max-width:60%!important;font-size:12px!important}
+body.mobile.desktop #screen-player .next-ep-card *{font-size:12px!important}
+body.mobile.desktop #screen-player .vod-bottom-row{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
+body.mobile.desktop #screen-player .vod-bottom-row>*{position:static!important;height:auto!important;max-width:100%}
+body.mobile.desktop #screen-player .player-vod-infobar button{height:36px!important;min-width:36px;font-size:12px!important;padding:0 8px!important}
+body.mobile.desktop #screen-player .player-vod-infobar button svg{width:18px!important;height:18px!important}
+body.mobile.desktop #screen-detail>.detail-bottom{padding:0!important;box-sizing:border-box;position:static!important;height:auto!important}
+body.mobile.desktop #screen-detail .detail-episode>:not(.ep-num,.ep-play,.ep-now) *{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px!important;line-height:17px!important}
+body.mobile.desktop #screen-detail .detail-episode>:not(.ep-num,.ep-play,.ep-now){overflow:hidden}
+body.mobile.desktop #screen-detail .detail-episode .ep-num{flex:0 0 28px}
+
+/* ===== v11 ===== */
+/* Capítulos: "Viendo" solo en el actual y nombre cuando no hay título propio */
+body.mobile.desktop #screen-detail .detail-episode .ep-now{display:none!important}
+body.mobile.desktop #screen-detail .detail-episode.is-playing .ep-now{display:block!important;color:#ff8a3d}
+body.mobile.desktop #screen-detail .detail-episode.is-generic .ep-info::before{content:"Episodio";display:block;font-size:13px;line-height:18px;color:#fff}
+body.mobile.desktop #screen-detail .dd-section .detail-season{font-size:12px!important}
+body.mobile.desktop #screen-detail .dd-section .detail-season *{font-size:12px!important}
+/* Inicio y secciones: sin Volver ni Historial flotantes (quedan Atrás y la pestaña) */
+body.mobile.desktop:has(#screen-home.is-active) #app>:is(#desktop-back,#desktop-history){display:none!important}
+/* Barra inferior plana */
+body.mobile.desktop #screen-home .home-tabs :is(.tab-item,.tab-pill){border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important}
+body.mobile.desktop #screen-home .home-tabs .tab-item.is-current,body.mobile.desktop #screen-home .home-tabs .tab-item.is-selected,body.mobile.desktop #screen-home .home-tabs .tab-item.is-active{opacity:1!important;color:#fff!important}
+/* Portada tipo tarjeta */
+body.mobile.desktop .home-pages:has(.home-page.is-current:not(.home-page-tv)>.bento){padding-top:0!important}
+body.mobile.desktop .home-page:not(.home-page-tv)>.bento:first-of-type{width:100%!important;margin:64px 0 14px!important;height:min(66dvh,135vw)!important;border-radius:10px!important;border:1px solid rgba(255,255,255,.18)!important;overflow:hidden}
+body.mobile.desktop .bento>.bento-img{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+body.mobile.desktop .home-page>.bento:first-of-type .bento-title{font-size:28px!important;line-height:32px!important;bottom:68px!important}
+body.mobile.desktop .home-page>.bento:first-of-type::after{left:14px!important;right:14px!important;bottom:14px!important;width:auto!important;transform:none!important;text-align:center}
+body.mobile.desktop .kx-row>.bento .bento-title{font-size:13px!important;line-height:16px!important}
+/* TV en vivo compacta */
+body.mobile.desktop #screen-home .home-page-tv.is-current{padding-top:58px!important}
+body.mobile.desktop .home-page-tv>.live-search{height:46px!important;padding:6px 10px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+body.mobile.desktop .home-page-tv .live-search-input{height:34px!important;font-size:13px!important}
+body.mobile.desktop .home-page-tv>.live-dock{border:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden}
+body.mobile.desktop .home-page-tv .live-dock *{scrollbar-width:none}
+body.mobile.desktop .home-page-tv .live-dock-bar{justify-content:center;border:0!important;background:transparent!important;overflow:hidden!important}
+body.mobile.desktop .home-page-tv .live-dock input[type=range],body.mobile.desktop .home-page-tv .live-dock [class*=vol-val],body.mobile.desktop .home-page-tv .live-dock [class*=volume-value]{display:none!important}
+body.mobile.desktop .home-page-tv .live-dock-cats>:not(button):not(.focusable){display:none!important}
+body.mobile.desktop .home-page-tv>.live-list{padding-top:4px!important}
+body.mobile.desktop .live-list .live-row{height:52px!important}
+body.mobile.desktop .home-page-tv .live-dock .live-dock-bar{flex-wrap:wrap!important;justify-content:center;overflow:visible!important;row-gap:6px}
+
+/* ===== v12: encabezado de Episodios sin recortes ===== */
+body.mobile.desktop #screen-detail>.detail-bottom,body.mobile.desktop #screen-detail .dd-section{overflow:visible!important;max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important;transform:none!important}
+body.mobile.desktop #screen-detail .dd-section>.dd-head{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px;overflow:visible!important;height:auto!important;min-height:52px;padding:8px 0!important;margin:0 0 6px!important}
+body.mobile.desktop #screen-detail .dd-head>*{position:static!important;flex:0 0 auto;width:auto!important;margin:0!important;transform:none!important}
+body.mobile.desktop #screen-detail .dd-head .dd-title{line-height:24px!important}
+body.mobile.desktop #screen-detail .dd-head>:not(.dd-title,.dd-count){height:36px!important;line-height:normal!important;outline:0!important;box-shadow:none!important}
+body.mobile.desktop #screen-detail .dd-head .dd-count{font-size:12px!important}
+
+/* ===== v14: controles táctiles del video ===== */
+.kx-ctl{display:none;position:absolute;inset:0;z-index:40;color:#fff;font-family:inherit}
+body.mobile.desktop:has(#screen-detail.is-active) #screen-player.is-mini .kx-ctl{display:block;pointer-events:none;background:linear-gradient(transparent 55%,rgba(0,0,0,.75))}
+body.mobile.desktop #screen-player.is-active:not(.is-mini) .kx-ctl:not(.kx-live){display:block;pointer-events:auto}
+body.mobile.desktop #screen-player:not(.is-mini) .kx-ctl.kx-show{background:rgba(0,0,0,.45)}
+body.mobile.desktop #screen-player:not(.is-mini) .kx-ctl:not(.kx-show)>*{visibility:hidden}
+body.mobile.desktop:has(#player-episodes.is-active) #screen-player .kx-ctl{display:none!important}
+body.mobile.desktop #screen-player .next-ep-card{z-index:50!important}
+body.mobile.desktop #screen-player:not(.is-mini):has(.kx-ctl:not(.kx-live)) .player-vod-infobar{display:none!important}
+.kx-ctl button{pointer-events:auto!important;position:absolute;border:0;padding:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;width:46px;height:46px}
+.kx-ctl svg{width:22px;height:22px}
+.kx-ctl .kx-play{left:50%;top:50%;width:64px;height:64px;margin:-32px}
+.kx-ctl .kx-rw{left:20%;top:50%;margin-top:-23px}
+.kx-ctl .kx-ff{right:20%;top:50%;margin-top:-23px}
+.kx-ctl .kx-gear{right:10px;top:10px;width:40px;height:40px}
+.kx-ctl .kx-full{right:6px;bottom:4px;width:40px;height:40px;background:none}
+.kx-ctl .kx-time{position:absolute;left:12px;bottom:15px;font-size:11px}
+.kx-ctl .kx-seek{pointer-events:auto!important;position:absolute;left:98px;bottom:10px;width:calc(100% - 152px)!important;height:28px!important;margin:0;accent-color:#e50914;background:transparent!important}
+body.mobile.desktop #screen-player:not(.is-mini) .kx-full{display:none}
+body.mobile.desktop #screen-player:not(.is-mini) .kx-time{left:24px;bottom:28px}
+body.mobile.desktop #screen-player:not(.is-mini) .kx-seek{left:120px;bottom:22px;width:calc(100% - 144px)!important}
+.kx-ctl.kx-live :is(.kx-rw,.kx-ff,.kx-time,.kx-seek){display:none}
+body.mobile.desktop:has(#screen-detail.is-active) #app>#desktop-history{display:none!important}
+body.mobile.desktop #screen-detail .detail-buttons .detail-btn:not([data-kind="fullscreen"]){white-space:normal}
+
+/* ===== v15 ===== */
+/* "Leer más": el texto se despliega en su sitio, sin cuadro flotante */
+body.mobile.desktop #screen-detail.is-synopsis-open::before,body.mobile.desktop #screen-detail.is-synopsis-open::after,body.mobile.desktop #screen-detail.is-synopsis-open .detail-left::before,body.mobile.desktop #screen-detail.is-synopsis-open .detail-left::after{display:none!important}
+body.mobile.desktop #screen-detail.is-synopsis-open .detail-synopsis{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:auto!important;height:auto!important;max-height:none!important;margin:2px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;overflow:visible!important;backdrop-filter:none!important}
+body.mobile.desktop #screen-detail.is-synopsis-open .detail-synopsis>*{position:static!important;width:auto!important;height:auto!important;max-height:none!important;margin-left:0!important;overflow:visible!important}
+body.mobile.desktop #screen-detail.is-synopsis-open .detail-synopsis .text{display:block!important;-webkit-line-clamp:unset!important}
+body.mobile.desktop #screen-detail.is-synopsis-open .detail-synopsis .label{font-size:13px!important;margin-bottom:6px!important}
+body.mobile.desktop #screen-detail.is-synopsis-open .detail-more{padding:6px 0!important;background:none!important;border:0!important;font-size:13px!important}
+/* Volver: esquina superior izquierda del video, a la altura de ajustes */
+body.mobile.desktop:has(:is(#screen-detail,#screen-player).is-active) #app>#desktop-back{top:calc(10px + env(safe-area-inset-top))!important;left:10px!important;width:40px!important;height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(0,0,0,.55)!important;font-size:0!important}
+body.mobile.desktop:has(:is(#screen-detail,#screen-player).is-active) #app>#desktop-back::before{content:"←";font-size:20px;line-height:40px;color:#fff}
+
+/* ===== v16 ===== */
+/* Aviso "Seguir viendo" dentro del recuadro del video */
+body.mobile.desktop #screen-detail>.detail-player:has(.dp-resume){z-index:60!important;height:56.25vw!important;min-height:56.25vw}
+body.mobile.desktop .dp-resume{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:flex!important;align-items:center;justify-content:center;padding:8px!important;box-sizing:border-box;background:rgba(0,0,0,.82)!important}
+body.mobile.desktop .dp-resume-card{position:static!important;width:100%!important;max-width:340px!important;height:auto!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;text-align:center}
+body.mobile.desktop .dp-resume-card>*{position:static!important;margin:0 0 6px!important}
+body.mobile.desktop .dp-resume-kicker{font-size:10px!important;line-height:13px!important}
+body.mobile.desktop .dp-resume-card :is(.dp-resume-where,.dp-resume-text,.dp-resume-title){font-size:13px!important;line-height:17px!important}
+body.mobile.desktop .dp-resume-actions{display:flex!important;gap:8px;justify-content:center;width:100%!important;margin-top:8px!important}
+body.mobile.desktop .dp-resume-btn{position:static!important;flex:1 1 0;min-width:0;width:auto!important;height:38px!important;padding:0 6px!important;font-size:12px!important;display:flex!important;align-items:center;justify-content:center;gap:5px;border-radius:4px!important;white-space:nowrap}
+body.mobile.desktop .dp-resume-btn svg{width:15px!important;height:15px!important;flex:0 0 15px}
+body.mobile.desktop:has(.dp-resume) #screen-player.is-mini .kx-ctl{display:none!important}
+/* Atrás siempre visible en ficha y reproductor */
+body.mobile.desktop:has(:is(#screen-detail,#screen-player).is-active) #app>#desktop-back{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important;z-index:30001!important}
+/* Pantalla completa: todas las funciones a la vista, en varias líneas */
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>.pi-actions{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}
+body.mobile.desktop #screen-player:not(.is-mini) .pi-actions>.pi-act{height:34px!important}
+/* TV en vivo: botones en una fila pareja y volumen debajo */
+body.mobile.desktop .home-page-tv .live-dock .live-dock-bar{display:flex!important;flex-wrap:wrap!important;justify-content:center;align-items:center;gap:8px;padding:6px 10px!important}
+body.mobile.desktop .home-page-tv .live-dock-bar>*{order:2;flex:1 1 100%!important;display:flex;justify-content:center;align-items:center}
+body.mobile.desktop .home-page-tv .live-dock-bar>:is(.live-dock-group,.live-dock-btn){order:1;flex:1 1 0!important;min-width:0;height:44px!important;margin:0!important;border-radius:8px!important;background:#222!important}
+body.mobile.desktop .home-page-tv .live-dock-bar>.live-dock-group{gap:0;justify-content:space-evenly}
+body.mobile.desktop .home-page-tv .live-dock-bar>.live-dock-btn{flex-direction:column;gap:2px;padding:0 4px!important;font-size:10px!important;line-height:12px!important;text-align:center}
+body.mobile.desktop .home-page-tv .live-dock-btn *{font-size:10px!important;line-height:12px!important;margin:0!important}
+body.mobile.desktop .home-page-tv .live-dock-btn svg{width:18px!important;height:18px!important}
+
+/* ===== v17: barra de TV en pantalla completa ===== */
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar{gap:2px 10px!important;padding:24px 10px calc(8px + env(safe-area-inset-bottom))!important}
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>.pi-logo{width:44px!important;height:28px!important}
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>.pi-actions{flex-wrap:nowrap!important;gap:5px!important;width:100%!important;margin-top:6px!important}
+body.mobile.desktop #screen-player:not(.is-mini) .pi-actions>.pi-act{flex:1 1 0!important;min-width:0!important;height:46px!important;padding:0 2px!important;flex-direction:column;justify-content:center;gap:3px;border-radius:8px!important}
+body.mobile.desktop #screen-player:not(.is-mini) .pi-actions .pi-act-label{font-size:10px!important;line-height:12px!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.mobile.desktop #screen-player:not(.is-mini) .pi-actions>.pi-act svg{width:18px!important;height:18px!important}
+body.mobile.desktop #screen-player:not(.is-mini) .pi-actions>:not(.pi-act){flex:0 0 150px!important;display:flex;align-items:center;gap:6px;margin:0!important;min-width:0}
+body.mobile.desktop #screen-player:not(.is-mini) .pi-actions>:not(.pi-act) button{width:36px!important;height:36px!important;flex:0 0 36px}
+body.mobile.desktop #screen-player:not(.is-mini) .pi-actions>:not(.pi-act) input{width:70px!important;min-width:0}
+body.mobile.desktop #screen-player:not(.is-mini) .pi-actions>:not(.pi-act) *{font-size:11px!important}
+
+/* ===== v18: cabecera de TV en una línea y barra de progreso sobre los botones ===== */
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>.pi-logo{order:1}
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>.pi-index{order:2}
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>.pi-namerow{order:3}
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>:is(.pi-date,.pi-range,.pi-now,.pi-next){order:4;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>:is(.pi-menu,.pi-quality,.pi-scale,.pi-func){display:none!important}
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>.pi-seek{order:5;flex:0 0 100%!important;width:100%!important;height:3px!important;margin-top:6px!important;overflow:hidden;border-radius:2px;background:rgba(255,255,255,.25)}
+body.mobile.desktop #screen-player:not(.is-mini) .pi-seek>*{height:3px!important;top:0!important}
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>.pi-actions{order:6}
+/* La barra roja estaba posicionada como en PC: ahora va dentro de su carril */
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>.pi-seek{position:relative!important}
+body.mobile.desktop #screen-player:not(.is-mini) .pi-seek>.bar{position:absolute!important;left:0!important;top:0!important;bottom:auto!important;margin:0!important;max-width:100%}
+body.mobile.desktop #screen-player:not(.is-mini) .player-infobar>.pi-seek{left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;display:block!important;min-height:3px}

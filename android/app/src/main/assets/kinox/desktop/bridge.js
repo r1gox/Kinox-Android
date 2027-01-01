@@ -83,8 +83,8 @@
       var net = window.__kinoxNet;
       if (net && !net.online) { text = 'Sin internet · usando el catálogo guardado'; cls = 'is-bad'; }
       else if (app.portal && app.portal.error) { text = 'Catálogo guardado · el servidor no responde'; cls = 'is-bad'; }
-      else if (app.portal && app.portal.lastSync) { text = 'Catálogo actualizado'; cls = 'is-ok'; }
-      else { text = 'Conectando…'; cls = 'is-wait'; }
+      else if (app.portal && app.portal.lastSync) { text = 'Actualizado'; cls = 'is-ok'; }
+      else { text = 'Cargando…'; cls = 'is-wait'; }
       badge.textContent = text;
       if (status) {
         badge.hidden = true;

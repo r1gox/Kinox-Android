@@ -10692,7 +10692,7 @@ function portalServiceCall(method, params, done, customTimeout) {
   function buildSharePanel() {
     var p = panelBase('Compartir APP');
     p.appendChild(el('div', 'sp-hr'));
-    p.appendChild(el('div', 'share-copy', 'Para compartir la app, copia el archivo «Kinox Portable.exe». Si también quieres llevar tus favoritos e historial, copia junto a él la carpeta «Kinox - datos».'));
+    p.appendChild(el('div', 'share-copy', 'Para compartir la app, envía el archivo APK de Kinox.'));
     return p;
   }
 

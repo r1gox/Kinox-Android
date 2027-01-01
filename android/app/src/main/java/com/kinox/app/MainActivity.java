@@ -34,6 +34,8 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient());
+        web.getSettings().setUseWideViewPort(true);
+        web.getSettings().setTextZoom(100);
         web.addJavascriptInterface(new Object() {
             @android.webkit.JavascriptInterface public void setVideo(boolean on) {
                 runOnUiThread(() -> applyScreen(on));
